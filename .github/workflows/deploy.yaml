@@ -10,16 +10,16 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Code
-        uses: actions/checkout@v4
-
-      - name: Deploy via Frontned Claim
+      # No checkout step: the code is pulled on the server itself, the runner never needs it.
+      - name: Deploy Frontend Claim
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.SSH_HOST }}
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_KEY }}
-          script: 
+          # `|` keeps each line a separate command; `set -e` stops (and fails the job) at the first error.
+          script: |
+            set -e
             cd /root/claim_project/claim_settlement_fd
             git pull
             docker compose up -d --build
