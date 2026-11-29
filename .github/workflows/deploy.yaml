@@ -20,6 +20,6 @@ jobs:
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_KEY }}
           script: 
-          cd /root/claim_project/claim_settlement_fd
-          git pull
-          docker compose up -d --build
+            cd /root/claim_project/claim_settlement_fd
+            git pull
+            docker compose up -d --build
