@@ -5,11 +5,15 @@
 # Build: docker build -t claim-settlement-frontend .
 FROM node:22-alpine
 WORKDIR /app
+# Run everything as the non-root `node` user, and let it own /app: at startup Vite writes a compiled
+# copy of vite.config.ts into node_modules/.vite-temp, which fails (crash loop) if root owns node_modules.
+RUN chown node:node /app
+USER node
 
-COPY package.json package-lock.json ./
+COPY --chown=node:node package.json package-lock.json ./
 RUN npm ci
 
-COPY . .
+COPY --chown=node:node . .
 # Baked into the JS bundle at build time. Empty = same origin, i.e. calls go through the preview server's proxy.
 ARG VITE_API_URL=
 ENV VITE_API_URL=${VITE_API_URL}
@@ -17,7 +21,6 @@ RUN npm run build
 
 # Read by vite.config.ts when the server starts.
 ENV BACKEND_URL=http://host.docker.internal:8000
-USER node
 EXPOSE 5173
 HEALTHCHECK --interval=15s --timeout=3s --start-period=10s --retries=3 \
     CMD wget -q -O /dev/null http://127.0.0.1:5173/ || exit 1
