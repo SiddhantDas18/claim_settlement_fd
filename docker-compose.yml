@@ -1,4 +1,4 @@
-# Frontend (built app served by `vite preview`). Run: docker compose up --build, then open http://localhost:8080
+# Frontend (built app served by `vite preview`). Run: docker compose up --build, then open http://localhost:5173
 # Start the backend first (its own docker-compose.yml in Claim_Settlement_BD); it publishes port 8000 on the host,
 # and the preview server proxies /api and /health to it. Point BACKEND_URL elsewhere if the backend runs somewhere else.
 services:
@@ -11,7 +11,7 @@ services:
     environment:
       BACKEND_URL: ${BACKEND_URL:-http://host.docker.internal:8000}
     ports:
-      - "${FRONTEND_PORT:-8080}:8080"
+      - "${FRONTEND_PORT:-5173}:5173"
     extra_hosts:
       # Makes host.docker.internal work on Linux too (Docker Desktop provides it already).
       - "host.docker.internal:host-gateway"

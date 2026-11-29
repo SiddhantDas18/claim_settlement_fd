@@ -1,4 +1,4 @@
-# Frontend image: builds the Vite app and serves it with `vite preview` on :8080.
+# Frontend image: builds the Vite app and serves it with `vite preview` on :5173.
 # The preview server reuses the /api and /health proxy from vite.config.ts (backend address = BACKEND_URL),
 # so the browser stays on one origin (no CORS setup needed).
 # Note: `vite preview` is fine for learning/local use; swap in nginx for real production later.
@@ -18,7 +18,7 @@ RUN npm run build
 # Read by vite.config.ts when the server starts.
 ENV BACKEND_URL=http://host.docker.internal:8000
 USER node
-EXPOSE 8080
+EXPOSE 5173
 HEALTHCHECK --interval=15s --timeout=3s --start-period=10s --retries=3 \
-    CMD wget -q -O /dev/null http://127.0.0.1:8080/ || exit 1
-CMD ["npx", "vite", "preview", "--host", "0.0.0.0", "--port", "8080", "--strictPort"]
+    CMD wget -q -O /dev/null http://127.0.0.1:5173/ || exit 1
+CMD ["npx", "vite", "preview", "--host", "0.0.0.0", "--port", "5173", "--strictPort"]
